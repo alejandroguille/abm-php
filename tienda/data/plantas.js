@@ -17,4 +17,8 @@ export function validarPlanta(planta) {
 }
 
 /** @type {Planta[]} */
-export const plantas = [];
+export const plantas = [
+  { id: 'monstera', nombre: 'Monstera', foto: 'img/monstera.svg', precio: 3500 },
+  { id: 'suculenta', nombre: 'Suculenta', foto: 'img/suculenta.svg', precio: 1200 },
+  { id: 'cactus', nombre: 'Cactus', foto: 'img/cactus.svg', precio: 1800 },
+];

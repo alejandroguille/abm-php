@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carrito - Tienda de plantas</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header>
+    <h1>Carrito</h1>
+    <a href="index.html">Volver al catálogo</a>
+  </header>
+  <main>
+    <ul id="items" class="items"></ul>
+    <p>Total: <strong id="total">$0</strong></p>
+    <form id="formPedido">
+      <label>Nombre <input name="nombre" required></label>
+      <label>Teléfono <input name="telefono" type="tel" required></label>
+      <button type="submit">Confirmar pedido</button>
+    </form>
+    <p id="mensaje" role="status"></p>
+  </main>
+  <script type="module" src="js/pedidos.js"></script>
+</body>
+</html>

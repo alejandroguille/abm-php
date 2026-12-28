@@ -42,3 +42,33 @@ tienda/
 - Precios en enteros (unidad monetaria menor) para evitar errores de punto flotante.
 - Sin login y sin pagos en línea.
 - Cambios mínimos y fuera del alcance del ABM PHP.
+
+## Tienda de plantas: setup y operación
+
+**Cómo abrir la app**
+- No requiere instalar dependencias ni build. Los módulos ES no cargan desde `file://`, así que hay que servir la carpeta `tienda/` con un servidor estático:
+  ```
+  cd tienda
+  python3 -m http.server 8000 --bind 0.0.0.0
+  ```
+- Abrir `http://localhost:8000/index.html` (catálogo) o `http://localhost:8000/carrito.html` (carrito y confirmación).
+
+**Cómo editar el catálogo**
+- Las plantas están en `tienda/data/plantas.js`, en el arreglo `plantas`.
+- Cada planta tiene `id` (único, texto), `nombre`, `foto` (ruta relativa, por ejemplo `img/monstera.svg`) y `precio` (entero en unidad monetaria menor, sin decimales).
+- Las fotos van en `tienda/img/`. Agregar una planta nueva implica sumar su objeto al arreglo y copiar su imagen.
+
+**Tests**
+- Requiere Node.js (`node --test`):
+  ```
+  node --test tienda/tests/
+  ```
+
+**Límite de almacenamiento**
+- Los carritos y pedidos se guardan en `localStorage` con claves `tienda:*`.
+- El límite es aproximado: alrededor de 5 MB por origen, según el navegador. Al superarlo, el guardado falla. Los pedidos son texto pequeño, así que el límite se alcanza con muchos pedidos acumulados en el mismo navegador.
+- Para liberar espacio, borrar los datos del sitio desde el navegador o eliminar la clave `tienda:pedidos` desde la consola.
+
+**Transferencia segura**
+- Los pedidos quedan solo en el navegador del comprador; no hay backend, login ni pagos en línea.
+- Antes de transferir la app, revisar que `tienda/data/plantas.js` no contenga datos sensibles y que no se incluyan pedidos reales (teléfonos, nombres) en el repositorio.
